@@ -4,7 +4,7 @@
 const EDITEUR={
  nom:"Hugo Varin",            // nom et prénom, ou dénomination de l'entreprise
  statut:"Particulier (éditeur non professionnel)",         // ex. « particulier », « micro-entreprise, SIRET … »
- adresse:"12 rue Mazelle, 57000 Metz, France",        // adresse postale (un particulier peut la confier seulement à l'hébergeur et publier sous pseudonyme)
+ adresse:"Coordonnées personnelles communiquées à l'hébergeur (art. 6-III-2 de la loi n° 2004-575 du 21 juin 2004, LCEN)",        // adresse postale (un particulier peut la confier seulement à l'hébergeur et publier sous pseudonyme)
  email:"hugovarin99@gmail.com",          // ex. contact@affichesenville.fr (adresse de la boîte Zimbra OVH)
  directeur:"Hugo Varin",      // directeur de la publication (en général l'éditeur)
  hebergeur:"GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis",      // ex. « GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis » une fois le site sur GitHub Pages
