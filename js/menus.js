@@ -55,6 +55,7 @@ function openMenu(){const s=document.getElementById("sheet");s.dataset.id="";con
  s.innerHTML=`<div class="menu" role="document"><div class="mh"><h2>Menu</h2><button class="x" data-close="1" aria-label="${LL("Fermer","Close")}">✕</button></div>
  <label class="mcity">${LL("Ville","City")}<select class="f" id="m-city">${CITIES.map(c=>`<option${c[0]===st.city?" selected":""}>${esc(c[0])}</option>`).join("")}</select></label>
  ${it('data-msearch="1"',"🔍",LL("Rechercher","Search"),LL("Événements, lieux, restos","Events, places, restaurants"))}
+ ${it('data-v="compte"',"👤",(typeof SB!=="undefined"&&SB.s)?LL("Mon compte","My account"):LL("Se connecter","Sign in"),(typeof SB!=="undefined"&&SB.s&&SB.s.email)||LL("Favoris sur tous vos appareils, alertes","Favourites on all your devices, alerts"))}
  ${it('data-v="favoris"',"♥",LL("Mes favoris","My favourites"))}
  ${it('data-v="weekend"',"📅",LL("Mon week-end","My weekend"),LL("Le programme jour par jour","Day by day"))}
  ${it('data-v="voyage"',"🧳",LL("Mon voyage","My trip"),LL("Vacances ou voyage dans plusieurs villes","Holiday or trip across several cities"))}

@@ -103,10 +103,15 @@ document.addEventListener("change",async ev=>{const id=ev.target.id;if(id!=="sb-
 document.addEventListener("click",async ev=>{const b=ev.target.closest("#sb-out,#sb-del");if(!b)return;
  if(b.id==="sb-del"){if(!confirmDel())return;try{await sbPushOn(false);await sbApi("favoris?user_id=eq."+SB.s.uid,{method:"DELETE"});await sbApi("prefs?user_id=eq."+SB.s.uid,{method:"DELETE"});await sbApi("rpc/supprimer_mon_compte",{method:"POST",body:"{}"});SB.msg=LL("Votre compte et vos données ont été supprimés du serveur.","Your account and data were deleted from the server.")}catch(err){console.error(err)}}
  try{await fetch(SUPA.url+"/auth/v1/logout",{method:"POST",headers:sbH(SB.s&&SB.s.at)})}catch(e){}SB.s=null;SB.synced=null;sbSave();render()});
+// Page de connexion / Mon compte (bouton 👤, menu ☰, adresse #connexion).
+function comptePage(){const on=!!(SB.s||AC.on);
+ return `<div class="meta"><h1>${on?LL("Mon compte","My account"):LL("Connexion","Sign in")}</h1></div><div class="compte">`+compteBox()+
+ (on?"":`<p class="note">${LL("Déjà inscrit ? Même chose : saisissez votre e-mail, un nouveau lien vous est envoyé. Le compte est facultatif : sans compte, vos favoris restent sur cet appareil.","Already registered? Same thing: enter your e-mail and a new link is sent. An account is optional: without one, favourites stay on this device.")}</p>`)+
+ `<p class="note"><button type="button" class="lk" data-v="favoris">♥ ${LL("Voir mes favoris","See my favourites")}</button></p></div>`}
 // Pas de boîte de dialogue du navigateur : un 2e appui confirme l'effacement.
 function confirmDel(){if(SB.armed&&Date.now()-SB.armed<6000){SB.armed=0;return true}SB.armed=Date.now();SB.msg=LL("Touchez encore « Effacer mes données » pour confirmer : compte, adresse e-mail, favoris, préférences et notifications seront supprimés du serveur.","Tap “Delete my data” again to confirm: account, e-mail address, favourites, preferences and notifications will be removed from the server.");render();return false}
 (function sbInit(){if(!SUPA.url)return;try{const h=new URLSearchParams(location.hash.replace(/^#/,""));
  if(h.get("access_token")&&h.get("refresh_token")){let uid="",em="";try{const pl=JSON.parse(atob(h.get("access_token").split(".")[1].replace(/-/g,"+").replace(/_/g,"/")));uid=pl.sub;em=pl.email}catch(e){}
-  SB.s={at:h.get("access_token"),rt:h.get("refresh_token"),exp:Math.floor(Date.now()/1000)+(+h.get("expires_in")||3600),uid,email:em};sbSave();history.replaceState(null,"",location.pathname+location.search);st.v="favoris";st.fp="affiches"}
- else SB.s=JSON.parse(localStorage.getItem("aev-sb")||"null")}catch(e){SB.s=null}
+  SB.s={at:h.get("access_token"),rt:h.get("refresh_token"),exp:Math.floor(Date.now()/1000)+(+h.get("expires_in")||3600),uid,email:em};sbSave();history.replaceState(null,"",location.pathname+location.search);st.v="compte";SB.msg=LL("Vous êtes connecté.","You are signed in.")}
+ else{SB.s=JSON.parse(localStorage.getItem("aev-sb")||"null");if(/^#(connexion|compte|login)$/.test(location.hash)){st.v="compte";history.replaceState(null,"",location.pathname+location.search)}}}catch(e){SB.s=null}
  sbCounts();if(SB.s)sbLoad()})();
