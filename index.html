@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Affiches en ville</title>
+<meta name="claude:search" content="Maquette d'application qui regroupe les événements d'une ville : concerts, spectacles, conférences, caritatif, bourses et marchés. On choisit une ville, on filtre par date et par type, et les événements s'affichent comme un mur d'affiches colorées. Chaque fiche propose un bouton pour réserver. Un onglet liste les sites sources et les billetteries et un autre permet de proposer un événement. Ressemble à un agenda culturel ou à une colonne d'affichage.">
+<link href="css/polices.css" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#12392e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Affiches">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+</head>
+<body>
+<header class="top">
+ <div class="bar">
+  <div class="logo"><svg viewBox="0 0 26 34" aria-hidden="true"><rect x="3" y="4" width="20" height="28" rx="2" fill="#ffc933"/><rect x="3" y="11" width="20" height="5" fill="#e8402a"/><rect x="3" y="22" width="20" height="4" fill="#fff"/><path d="M1 4h24L22 0H4z" fill="#2f6e59"/></svg>Affiches en ville</div>
+  <select class="city" id="city" aria-label="Ville"></select>
+  <button class="lg" id="lg" type="button" aria-label="Langue / Language">EN</button>
+  <input class="search" id="q" type="search" enterkeyhint="search" placeholder="Rechercher un événement, un musée, un lieu…" aria-label="Rechercher">
+  <button class="ib favb" type="button" data-v="favoris" aria-label="Mes favoris / Favourites">♥<i id="favn" hidden></i></button>
+  <button class="ib sbtn" type="button" data-msearch="1" aria-label="Rechercher / Search">🔍</button>
+  <button class="ib mbtn" type="button" data-menu="1" aria-label="Menu" aria-haspopup="dialog">☰<span>Menu</span></button>
+ </div>
+ <nav class="tabs" role="tablist">
+  <button class="tab" role="tab" data-v="agenda" data-l="Événements">Événements</button>
+  <button class="tab" role="tab" data-v="cinema" data-l="Cinéma">Cinéma</button>
+  <button class="tab" role="tab" data-v="programme" data-l="Itinéraire">Itinéraire</button>
+  <button class="tab" role="tab" data-v="decouvrir" data-l="Découvrir">Découvrir</button>
+  <button class="tab" role="tab" data-v="restos" data-l="Restos & bars">Restos &amp; bars</button>
+  <button class="tab" role="tab" data-v="favoris" data-l="Mes favoris">Mes favoris</button>
+ </nav>
+</header>
+<main id="main"></main>
+<nav class="nav" role="tablist">
+ <button role="tab" data-v="agenda" data-l="Événements"><b>🎟️</b>Événements</button>
+ <button role="tab" data-v="cinema" data-l="Cinéma"><b>🎬</b>Cinéma</button>
+ <button role="tab" data-v="programme" data-l="Itinéraire"><b>🗺️</b>Itinéraire</button>
+ <button role="tab" data-v="decouvrir" data-l="Découvrir"><b>🧭</b>Découvrir</button>
+ <button role="tab" data-v="restos" data-l="Restos"><b>🍽️</b>Restos</button>
+</nav>
+<footer class="foot"><p id="foot-n"></p></footer>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+<script src="js/donnees.js"></script>
+<script src="js/base.js"></script>
+<script src="js/agenda.js"></script>
+<script src="js/decouvrir.js"></script>
+<script src="js/restos.js"></script>
+<script src="js/favoris.js"></script>
+<script src="js/fiche.js"></script>
+<script src="js/pratique.js"></script>
+<script src="js/soiree.js"></script>
+<script src="js/horaires.js"></script>
+<script src="js/parcours.js"></script>
+<script src="js/voyage.js"></script>
+<script src="js/stories.js"></script>
+<script src="js/menus.js"></script>
+<script src="js/partage.js"></script>
+<script src="js/scan.js"></script>
+<script src="js/compte.js"></script>
+<script src="js/seances.js"></script>
+<script src="js/legal.js"></script>
+<script src="js/app.js"></script>
+<script>if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")&&!window.Capacitor&&!navigator.userAgent.includes("Electron"))navigator.serviceWorker.register("sw.js")</script>
+</body>
+</html>
