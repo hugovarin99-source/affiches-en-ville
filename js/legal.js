@@ -2,15 +2,15 @@
 // Textes : voir le Claude Doc « Affiches en ville : rester dans la légalité ». Les champs vides d'EDITEUR sont à remplir par Hugo
 // avant la mise en ligne publique (rien n'est inventé : un champ vide s'affiche « à compléter »).
 const EDITEUR={
- nom:"",            // nom et prénom, ou dénomination de l'entreprise
- statut:"",         // ex. « particulier », « micro-entreprise, SIRET … »
- adresse:"",        // adresse postale (un particulier peut la confier seulement à l'hébergeur et publier sous pseudonyme)
- email:"",          // ex. contact@affichesenville.fr (adresse de la boîte Zimbra OVH)
- directeur:"",      // directeur de la publication (en général l'éditeur)
- hebergeur:"",      // ex. « GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis » une fois le site sur GitHub Pages
+ nom:"Hugo Varin",            // nom et prénom, ou dénomination de l'entreprise
+ statut:"Particulier (éditeur non professionnel)",         // ex. « particulier », « micro-entreprise, SIRET … »
+ adresse:"12 rue Mazelle, 57000 Metz, France",        // adresse postale (un particulier peut la confier seulement à l'hébergeur et publier sous pseudonyme)
+ email:"hugovarin99@gmail.com",          // ex. contact@affichesenville.fr (adresse de la boîte Zimbra OVH)
+ directeur:"Hugo Varin",      // directeur de la publication (en général l'éditeur)
+ hebergeur:"GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis",      // ex. « GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis » une fois le site sur GitHub Pages
  hebergeurTel:""
 };
-const LEGAL_MAJ="15/12/2026";
+const LEGAL_MAJ="16/12/2026";
 const lgV=v=>v?esc(v):`<i class="lg-todo">${LL("à compléter","to be completed")}</i>`;
 const lgMail=()=>EDITEUR.email?`<a href="mailto:${esc(EDITEUR.email)}">${esc(EDITEUR.email)}</a>`:lgV("");
 const LG_PAGES=[["mentions","⚖️",()=>LL("Mentions légales","Legal notice")],["cgu","📜",()=>LL("Conditions d'utilisation","Terms of use")],["vie","🔒",()=>LL("Confidentialité","Privacy")],["classement","📊",()=>LL("Comment c'est classé","How ranking works")],["licences","📚",()=>LL("Sources et licences","Sources & licences")],["signaler","🚩",()=>LL("Signaler un contenu","Report content")]];

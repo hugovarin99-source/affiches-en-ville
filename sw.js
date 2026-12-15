@@ -1,5 +1,5 @@
-// Service worker « Affiches en ville » (version 202612152309)
-const V = "aev-202612152309";
+// Service worker « Affiches en ville » (version 202612152326)
+const V = "aev-202612152326";
 const COEUR = ["./", "index.html", "manifest.json", "css/app.css", "css/polices.css", "js/agenda.js", "js/app.js", "js/base.js", "js/compte.js", "js/decouvrir.js", "js/donnees.js", "js/favoris.js", "js/fiche.js", "js/horaires.js", "js/legal.js", "js/menus.js", "js/parcours.js", "js/partage.js", "js/pratique.js", "js/restos.js", "js/scan.js", "js/seances.js", "js/soiree.js", "js/stories.js", "js/voyage.js", "fonts/1Ptgg87LROyAm3K8-C8QSw.woff2", "fonts/1Ptgg87LROyAm3K9-C8QSw.woff2", "fonts/1Ptgg87LROyAm3Kz-C8.woff2", "fonts/fonts.css", "fonts/k3kPo8UDI-1M0wlSV9XAw6lQkqWY8Q82sLySOxK-vA.woff2", "fonts/k3kPo8UDI-1M0wlSV9XAw6lQkqWY8Q82sLyTOxK-vA.woff2", "fonts/k3kPo8UDI-1M0wlSV9XAw6lQkqWY8Q82sLydOxI.woff2", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-192.png", "icons/maskable-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(COEUR)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
