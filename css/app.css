@@ -71,12 +71,12 @@ input.f,select.f,textarea.f{border:1.5px solid var(--line);background:var(--bg);
 .quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 14px}
 .quick button{border:1.5px solid var(--line);background:#fff;border-radius:14px;min-height:56px;font-weight:700;font-size:15px;cursor:pointer}
 .quick button:hover{border-color:var(--green)}
-.intro{background:#e6f4ec;border-radius:16px;padding:16px 20px;margin-bottom:14px}
+.intro{background:light-dark(#e6f4ec,#15291f);color:var(--ink);border-radius:16px;padding:16px 20px;margin-bottom:14px}
 .intro h2{margin:0 0 6px;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:26px}
 .intro ol{margin:0 0 12px;padding-left:20px;line-height:1.6}
 .follow .btn{font-size:14px}
 @media(max-width:640px){.quick{grid-template-columns:repeat(2,1fr)}}
-.films{display:flex;flex-wrap:wrap;gap:6px}.films span{background:#f1f1ee;border-radius:999px;padding:4px 10px;font-size:13px;font-weight:600}
+.films{display:flex;flex-wrap:wrap;gap:6px}.films span{background:light-dark(#f1f1ee,#26302c);color:var(--ink);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:600}
 .filt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;align-items:center;margin:4px 0 6px}
 .fl{font-weight:800;font-size:14px;color:var(--mute);white-space:nowrap}
 .filt .chips{margin:0}
@@ -144,7 +144,7 @@ a.chip{text-decoration:none;color:inherit;display:inline-flex;align-items:center
 .chosen{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:start;margin:6px 0 12px}.chosen p{margin:6px 0}
 @media(max-width:520px){.chosen{grid-template-columns:110px 1fr}}
 .l.pick{outline:3px solid var(--c);}
-.plan{background:#fff8dc;border:2px dashed #c99700;border-radius:12px;padding:14px 16px;margin:22px 0 10px}.plan h3{margin:0 0 6px}.plan p{margin:0 0 10px;line-height:1.5}
+.plan{background:light-dark(#fff8dc,#2e2812);color:var(--ink);border:2px dashed #c99700;border-radius:12px;padding:14px 16px;margin:22px 0 10px}.plan h3{margin:0 0 6px}.plan p{margin:0 0 10px;line-height:1.5}
 .pill{background:#fff;border:1px solid #ddd;border-radius:20px;padding:8px 14px;font-weight:600}
 .vac{display:block;width:100%;text-align:left;background:#e8f1ff;border:1px solid #b9d0f5;color:#123;border-radius:10px;padding:10px 14px;margin:10px 0;font:inherit;font-weight:600;cursor:pointer}
 .l.today{box-shadow:0 0 0 2px #2e9b57}.now{background:#2e9b57;color:#fff;border-radius:6px;padding:1px 6px;font-size:12px}
