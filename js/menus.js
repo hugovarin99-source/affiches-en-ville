@@ -57,6 +57,7 @@ function openMenu(){const s=document.getElementById("sheet");s.dataset.id="";con
  ${it('data-msearch="1"',"🔍",LL("Rechercher","Search"),LL("Événements, lieux, restos","Events, places, restaurants"))}
  ${it('data-v="compte"',"👤",(typeof SB!=="undefined"&&SB.s)?LL("Mon compte","My account"):LL("Se connecter","Sign in"),(typeof SB!=="undefined"&&SB.s&&SB.s.email)||LL("Favoris sur tous vos appareils, alertes","Favourites on all your devices, alerts"))}
  ${it('data-v="favoris"',"♥",LL("Mes favoris","My favourites"))}
+ ${it('data-v="carte"',"🗺️",LL("Carte","Map"),LL("Événements, cinémas, restos, lieux autour de vous","Events, cinemas, restaurants, places around you"))}
  ${it('data-v="weekend"',"📅",LL("Mon week-end","My weekend"),LL("Le programme jour par jour","Day by day"))}
  ${it('data-v="voyage"',"🧳",LL("Mon voyage","My trip"),LL("Vacances ou voyage dans plusieurs villes","Holiday or trip across several cities"))}
  ${it('data-v="proposer"',"📷",LL("Signaler une affiche","Report a poster"),LL("Vue en ville : Claude vérifie et l'ajoute","Seen in town: Claude checks and adds it"))}
@@ -65,11 +66,10 @@ function openMenu(){const s=document.getElementById("sheet");s.dataset.id="";con
  ${it('data-legal="signaler"',"🚩",LL("Signaler un contenu","Report content"),LL("Erreur, contenu illicite, demande de retrait","Error, illegal content, removal request"))}
  ${it('data-lang="1"',"🌐",lang==="en"?"Français":"English")}
  ${it('data-reintro="1"',"👋",LL("Revoir le guide de bienvenue","Show the welcome guide again"))}
- <div class="mi off" aria-disabled="true"><b aria-hidden="true">🗺️</b><span>${LL("Carte","Map")}<small>${LL("Arrive avec la mise en ligne du site","Coming when the site goes live")}</small></span></div>
  <p class="note">${LL(`${n} événements relevés pour ${st.city} · mis à jour chaque matin (dernière : ${MAJ})`,`${n} events listed for ${st.city} · updated every morning (last: ${MAJ})`)}</p></div>`;
  s.classList.add("on");const mc=document.getElementById("m-city");mc.addEventListener("change",()=>{st.city=mc.value;document.getElementById("city").value=mc.value;save();if(st.v==="favoris")st.v="agenda";s.classList.remove("on");render()})}
 function openSearch(){const top=document.querySelector(".top");top.classList.add("s-on");const q=document.getElementById("q");q.focus()}
-function progNav(){return subnav([["journee","☀️",LL("Ma journée","My day")],["soiree","🌙",LL("Ma soirée","My evening")],["voyage","🧳",LL("Mon voyage","My trip")]],"v",st.v)}
+function progNav(){return subnav([["carte","🗺️",LL("Carte","Map")],["journee","☀️",LL("Ma journée","My day")],["soiree","🌙",LL("Ma soirée","My evening")],["voyage","🧳",LL("Mon voyage","My trip")]],"v",st.v)}
 // Cinéma : les films à l'affiche (tous cinémas confondus) ou cinéma par cinéma.
 function cinemaPage(){const c=st.city,C=CINES.filter(x=>x[0]===c);loadFilms();if(!["seances","films","salles"].includes(st.cp))st.cp="seances";
  let h=subnav([["seances","🕐",LL("Séances","Showtimes")],["films","🎞️",LL("Films à l'affiche","Now showing")],["salles","🎬",LL("Cinémas","Cinemas")]],"cp",st.cp);
