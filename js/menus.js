@@ -9,7 +9,7 @@ function agendaNav(){return subnav(AP(),"ap",st.ap)}
 function upcomingAll(){const s={when:st.when,cat:st.cat,free:st.free,fam:st.fam,near:st.near,q:st.q};Object.assign(st,{when:"all",cat:null,free:false,fam:false,near:false,q:""});let L=[];try{L=list(false)}finally{Object.assign(st,s)}return L}
 function agendaUne(){const c=st.city,L=upcomingAll().filter(e=>!e.fl.includes("a"));
  const up=L.filter(e=>!e.ongoing).slice(0,12),on=L.filter(e=>e.ongoing).slice(0,6);
- return intro()+safe(()=>vacBanner(c))+`<div class="meta"><h1>${T("Que faire à ")+esc(c)} ?</h1></div>`+safe(intents)+`<button class="scbar" type="button" data-v="proposer">📷 <b>${LL("Vous avez vu une affiche en ville ?","Seen a poster in town?")}</b> <span>${LL("Ajoutez-la →","Add it →")}</span></button>`+safe(()=>favNewsBox(3))+safe(shortcuts)+safe(()=>une(c))+safe(()=>topBox(c))+
+ return intro()+safe(()=>vacBanner(c))+`<div class="meta"><h1>${T("Que faire à ")+esc(c)} ?</h1></div>`+safe(intents)+`<button class="scbar" type="button" data-v="proposer">📷 <b>${LL("Vous avez vu une affiche en ville ?","Seen a poster in town?")}</b> <span>${LL("Ajoutez-la →","Add it →")}</span></button>`+safe(()=>favNewsBox(3))+safe(shortcuts)+safe(()=>sponsoEvBox(c))+safe(()=>une(c))+safe(()=>topBox(c))+
  (up.length?`<h2 class="sec">${LL("Les prochains rendez-vous","Coming up next")}</h2><div class="wall">${up.map(card).join("")}</div>`:"")+
  (on.length?`<h2 class="sec">${LL("En ce moment","On now")}</h2><div class="wall">${on.map(card).join("")}</div>`:"")+
  (L.length?`<div class="seeall"><button class="btn" data-ap="tout">${LL("Voir tout l'agenda","See the full agenda")} →</button></div>`:`<div class="empty">${LL("Aucun événement relevé pour le moment.","No event listed yet.")}</div>`)}
