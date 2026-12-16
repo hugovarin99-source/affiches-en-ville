@@ -289,6 +289,10 @@ p.cl{display:block;padding:8px 12px;font-size:14px}
 .films2 li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:grid;gap:6px}
 .films2 span{display:flex;flex-wrap:wrap;gap:6px}.films2 a{font-size:13px;font-weight:700;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 10px;text-decoration:none}
 .compte{max-width:620px}
+.authf{display:grid;gap:10px;margin:4px 0}.authf label:not(.chk),.acctbox>label:not(.chk){display:grid;gap:4px;font-weight:600}.acctbox .btn.alt{border:1.5px solid var(--line);background:var(--bg)}
+.pw{display:flex;gap:6px}.pw input{flex:1}.pwv{border:1.5px solid var(--line);background:var(--bg);border-radius:10px;min-width:44px;cursor:pointer}
+.ints{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}.lk.small{font-size:14px;font-weight:600;margin-left:8px;font-family:Archivo,sans-serif}
+:root[data-taille=g]{zoom:1.12}
 @media(max-width:640px){.accb{order:1}}
 .favb{position:relative}.favb i{position:absolute;top:-4px;right:-4px;background:var(--red);color:#fff;font:800 11px/18px Archivo,sans-serif;font-style:normal;min-width:18px;height:18px;border-radius:9px}
 @media(max-width:640px){.favb{order:1}}
@@ -396,6 +400,24 @@ p.cl{display:block;padding:8px 12px;font-size:14px}
 .mp-none{background:light-dark(#fff8dc,#2e2812);border-radius:10px;padding:8px 12px}
 .mp-ch .chip,.mp-sub .chip{padding:5px 12px;min-height:36px;font-size:14px;flex-shrink:0}.mp-sub .fl{flex-shrink:0}
 @media (max-width:700px){.mp-hint{display:none}.mp{height:58vh}}
+
+/* Contenu sponsorisé (js/sponso.js) : encart séparé, mention visible */
+.sp-box{border:2px solid #d4a000;border-radius:14px;padding:6px 10px 8px;margin:14px 0;background:color-mix(in srgb,#ffc933 8%,transparent)}
+.sp-box .sec{margin-top:6px}.sp-it{display:flex;flex-direction:column;gap:2px;min-width:0}
+.sp-lab{margin:0;font-size:13px;color:var(--mute)}.sp-lab .mp-sp{margin:0 4px 0 0}.sp-lab b{color:inherit}
+.sp-txt{margin:0 0 4px;font-size:13px}.sp-why{margin:6px 0 0}
+/* Activités de saison (js/saisons.js) */
+.szbox{border:2px solid var(--sz);border-radius:18px;padding:14px;margin:4px 0 16px;background:color-mix(in srgb,var(--sz) 7%,var(--bg))}
+.szh{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.szi{font-size:2rem;line-height:1}
+.szh h2{font:400 24px/1.1 Anton,Impact,sans-serif;margin:0;color:var(--ink)}
+.szh small{color:var(--mute);font-size:14px}
+.szrow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,170px);gap:14px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}
+.szrow>.post{scroll-snap-align:start}
+.szall{margin-top:10px;background:var(--sz);border-color:var(--sz);color:#fff}
+.szhead h1{color:var(--ink)}.szhead{border-left:6px solid var(--sz);padding-left:12px}
+.szchips{margin:6px 0 10px}.szchips .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.szchips .chip small{opacity:.7;margin-left:4px}
 /* Parkings et itinéraires vélo (js/velo.js, 16/12/2026) */
 .vl-bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
 .vl{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:10px 12px;margin:0 0 8px}
