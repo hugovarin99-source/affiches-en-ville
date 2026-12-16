@@ -98,7 +98,7 @@ function mapClick(d){if(st.v!=="carte")return false;
  if(d.mw){MP.w=d.mw;mpSave();mpRefresh();return true}
  if(d.mr!=null){MP.rq=d.mr;mpSave();mpRefresh();return true}
  if(d.mmore){MP.more+=30;mpList();return true}
- if(d.mpt!=null){const p=MP.pts[+d.mpt];if(p&&MP.map&&p.mk){MP.map.setView([p.lat,p.lon],Math.max(MP.map.getZoom(),16));p.mk.openPopup();document.getElementById("mp").scrollIntoView({behavior:"smooth",block:"center"})}else if(p){const w=document.getElementById("mp-info");if(w)w.scrollIntoView()}return true}
+ if(d.mpt!=null){const p=MP.pts[+d.mpt];if(p&&MP.map&&p.mk){MP.map.setView([p.lat,p.lon],Math.max(MP.map.getZoom(),16),{animate:false});p.mk.openPopup();document.getElementById("mp").scrollIntoView({behavior:"smooth",block:"center"})}else if(p){const w=document.getElementById("mp-info");if(w)w.scrollIntoView()}return true}
  if(d.mme){if(!navigator.geolocation){toast(LL("La localisation n'est pas disponible sur cet appareil.","Location is not available on this device."));return true}
   navigator.geolocation.getCurrentPosition(p=>{pos=[p.coords.latitude,p.coords.longitude];mpMe(true);mpDraw(false)},()=>toast(LL("Position refusée ou introuvable.","Location denied or unavailable.")),{timeout:10000,maximumAge:300000});return true}
  return false}
