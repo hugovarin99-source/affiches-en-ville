@@ -373,3 +373,15 @@ p.cl{display:block;padding:8px 12px;font-size:14px}
 .lg-todo{color:#b3261e;font-style:normal;font-weight:700}.verif{color:var(--mute)}.lg-links{margin-top:20px}
 @media(max-width:440px){.bar .logo{font-size:19px;gap:6px}.bar .ib{min-width:38px;height:38px;padding:0 6px}.bar{gap:5px}}
 @media(max-width:380px){.bar .logo{font-size:16px;gap:4px}.bar .logo svg{width:16px;height:auto}.bar .ib{min-width:34px;height:34px;padding:0 4px;font-size:15px}.bar{gap:4px}}
+/* Activités de saison (js/saisons.js) */
+.szbox{border:2px solid var(--sz);border-radius:18px;padding:14px;margin:4px 0 16px;background:color-mix(in srgb,var(--sz) 7%,var(--bg))}
+.szh{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.szi{font-size:2rem;line-height:1}
+.szh h2{font:400 24px/1.1 Anton,Impact,sans-serif;margin:0;color:var(--ink)}
+.szh small{color:var(--mute);font-size:14px}
+.szrow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,170px);gap:14px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}
+.szrow>.post{scroll-snap-align:start}
+.szall{margin-top:10px;background:var(--sz);border-color:var(--sz);color:#fff}
+.szhead h1{color:var(--ink)}.szhead{border-left:6px solid var(--sz);padding-left:12px}
+.szchips{margin:6px 0 10px}.szchips .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.szchips .chip small{opacity:.7;margin-left:4px}

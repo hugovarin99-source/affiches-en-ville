@@ -10,7 +10,7 @@ function render(){document.querySelectorAll("[data-v]").forEach(b=>{b.setAttribu
  if(st.v==="recherche"){m.innerHTML=searchPage()}
  else if(st.v==="agenda"){if(!AP().some(p=>p[0]===st.ap))st.ap="une";
   if(st.ap==="weekend"){m.innerHTML=agendaNav()+banner+weekend();["wk-a","wk-b"].forEach((id,i)=>document.getElementById(id).addEventListener("change",ev=>{const d=pd(ev.target.value);if(!d)return;wk[i]=d;if(wk[1]<wk[0])wk[1-i]=new Date(d);render()}))}
-  else m.innerHTML=agendaNav()+banner+({une:agendaUne,tout:agendaTout,types:agendaTypes}[st.ap])()}
+  else m.innerHTML=agendaNav()+banner+({une:agendaUne,saison:saisonPage,tout:agendaTout,types:agendaTypes}[st.ap])()}
  else if(st.v==="favoris"){m.innerHTML=favorisPage();const f=document.getElementById("al");if(f)f.addEventListener("submit",ev=>{ev.preventDefault();alerts.push({city:document.getElementById("al-c").value,cat:document.getElementById("al-t").value,q:document.getElementById("al-q").value.trim()});save();markSeen();render()});if(st.fp==="suivis")markSeen()}
  else if(st.v==="avoir"){m.innerHTML=banner+avoir()}
  else if(st.v==="sorties"){m.innerHTML=banner+sorties()}
@@ -44,7 +44,8 @@ document.addEventListener("click",ev=>{const t=ev.target.closest("button");const
  if(d.msearch){openSearch();return}
  if(d.lang){lang=lang==="en"?"fr":"en";save();render();return}
  if(d.reintro){try{localStorage.removeItem("aev-intro")}catch(e){}clearQ();st.v="agenda";st.ap="une";render();window.scrollTo(0,0);return}
- if(d.ap){clearQ();st.v="agenda";st.ap=d.ap;render();window.scrollTo(0,0);return}
+ if(d.ap){clearQ();st.v="agenda";st.ap=d.ap;if(d.sz)st.sz=d.sz;render();window.scrollTo(0,0);return}
+ if(d.sz){st.sz=d.sz;render();return}
  if(d.cp){clearQ();st.v="cinema";st.cp=d.cp;render();window.scrollTo(0,0);return}
  if(d.fp){clearQ();st.v="favoris";st.fp=d.fp;render();window.scrollTo(0,0);return}
  if(d.tcat){st.v="agenda";st.ap="tout";st.when="all";st.free=false;st.fam=false;st.near=false;st.cat=d.tcat;render();window.scrollTo(0,0);return}

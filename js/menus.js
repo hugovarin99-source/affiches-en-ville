@@ -2,14 +2,14 @@
 // Chaque onglet du bas (5 au maximum) a ses rubriques dans une barre « sous-menu » qui reste en haut de l'écran.
 const LL=(fr,en)=>lang==="en"?en:fr;
 function subnav(items,key,cur){return `<nav class="subnav" aria-label="${LL("Rubriques","Sections")}"><div>${items.map(i=>`<button type="button" data-${key}="${i[0]}"${i[3]||""} aria-current="${cur===i[0]?"page":"false"}">${i[1]} ${esc(i[2])}</button>`).join("")}</div></nav>`}
-// Agenda : À la une · Tout l'agenda · Par type · Mon week-end
-const AP=()=>[["une","🏠",LL("À la une","Highlights")],["tout","🗓️",LL("Tout","All")],["types","🎟️",LL("Par type","By type")],["weekend","📅",LL("Week-end","Weekend")]];
+// Agenda : À la une · Saison en cours (js/saisons.js) · Tout l'agenda · Par type · Mon week-end
+const AP=()=>{const z=typeof szNow==="function"?szNow():null;return [["une","🏠",LL("À la une","Highlights")]].concat(z?[["saison",z.ico,szName(z)]]:[]).concat([["tout","🗓️",LL("Tout","All")],["types","🎟️",LL("Par type","By type")],["weekend","📅",LL("Week-end","Weekend")]])};
 function agendaNav(){return subnav(AP(),"ap",st.ap)}
 // Liste sans aucun filtre (pour la page « À la une » et « Par type »).
 function upcomingAll(){const s={when:st.when,cat:st.cat,free:st.free,fam:st.fam,near:st.near,q:st.q};Object.assign(st,{when:"all",cat:null,free:false,fam:false,near:false,q:""});let L=[];try{L=list(false)}finally{Object.assign(st,s)}return L}
 function agendaUne(){const c=st.city,L=upcomingAll().filter(e=>!e.fl.includes("a"));
  const up=L.filter(e=>!e.ongoing).slice(0,12),on=L.filter(e=>e.ongoing).slice(0,6);
- return intro()+safe(()=>vacBanner(c))+`<div class="meta"><h1>${T("Que faire à ")+esc(c)} ?</h1></div>`+safe(intents)+`<button class="scbar" type="button" data-v="proposer">📷 <b>${LL("Vous avez vu une affiche en ville ?","Seen a poster in town?")}</b> <span>${LL("Ajoutez-la →","Add it →")}</span></button>`+safe(()=>favNewsBox(3))+safe(shortcuts)+safe(()=>une(c))+safe(()=>topBox(c))+
+ return intro()+safe(()=>vacBanner(c))+`<div class="meta"><h1>${T("Que faire à ")+esc(c)} ?</h1></div>`+safe(intents)+safe(()=>saisonBox(c))+`<button class="scbar" type="button" data-v="proposer">📷 <b>${LL("Vous avez vu une affiche en ville ?","Seen a poster in town?")}</b> <span>${LL("Ajoutez-la →","Add it →")}</span></button>`+safe(()=>favNewsBox(3))+safe(shortcuts)+safe(()=>une(c))+safe(()=>topBox(c))+
  (up.length?`<h2 class="sec">${LL("Les prochains rendez-vous","Coming up next")}</h2><div class="wall">${up.map(card).join("")}</div>`:"")+
  (on.length?`<h2 class="sec">${LL("En ce moment","On now")}</h2><div class="wall">${on.map(card).join("")}</div>`:"")+
  (L.length?`<div class="seeall"><button class="btn" data-ap="tout">${LL("Voir tout l'agenda","See the full agenda")} →</button></div>`:`<div class="empty">${LL("Aucun événement relevé pour le moment.","No event listed yet.")}</div>`)}
@@ -24,7 +24,7 @@ function agendaTypes(){const L=upcomingAll(),c=st.city;
  return `<div class="meta"><h1>${LL("Par type","By type")}</h1><span class="note">${LL("Choisissez un type pour voir l'agenda correspondant à ","Pick a type to see the matching events in ")+esc(c)}.</span></div>`+
  `<div class="tiles">${T1.map(x=>tile(`data-tcat="${x[0][0]}"`,ICO[x[0][0]]||"🎟️",T(x[0][1]),x[1],x[0][2])).join("")}</div>`+
  `<h2 class="sec">${LL("Selon vos envies","By mood")}</h2><div class="tiles">`+
- tile('data-sc="tonight"',"🌙",LL("Ce soir","Tonight"),null,"#12392e")+tile('data-sc="we"',"📅",LL("Ce week-end","This weekend"),null,"#12392e")+
+ (typeof szNow==="function"?(z=>tile(`data-ap="saison" data-sz="${z.id}"`,z.ico,szName(z),szList(c,z).length||null,z.col))(szNow()):"")+tile('data-sc="tonight"',"🌙",LL("Ce soir","Tonight"),null,"#12392e")+tile('data-sc="we"',"📅",LL("Ce week-end","This weekend"),null,"#12392e")+
  tile('data-sc="free"',"🆓",LL("Gratuit","Free"),L.filter(e=>e.fl.includes("g")).length,"#2e9b57")+tile('data-sc="fam"',"👨‍👩‍👧",LL("Avec les enfants","With kids"),L.filter(e=>e.fl.includes("f")).length,"#e0337a")+
  (hasGeo(c)?tile('data-sc="near"',"📍",LL("Près de moi","Near me"),null,"#1f6fd1"):"")+`</div>`}
 // Favoris : Mes affiches · Suivis et alertes · Programmes enregistrés
