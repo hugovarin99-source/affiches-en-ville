@@ -28,6 +28,7 @@
 - 17/12 10 h : « je valide tout » → PR fusionnées dans `preparation`, code publié dans l'artifact et la MAJ APK.
 - 17/12 : utiliser au maximum des API, en toute légalité, priorités laissées à l'agent.
 - 17/12 12 h : fiches de reprise (AGENTS.md + docs/) ; dépôt privé `affiches-en-ville-outils` pour le code et les données ; règle « documentation à jour dans le même commit » inscrite dans AGENTS.md.
+- 17/12 après-midi : tâche du matin cloud jugée introuvable depuis le PC ; recréation cloud refusée (accès GitHub) ; Hugo choisit une **tâche locale** sur son PC (`maj-quotidienne-affiches-en-ville`, 6 h 41, clone `C:\aev\outils`). La tâche cloud reste visible et activée depuis le projet (fiche 03).
 - 17/12 12 h 43 : GitHub (`affiches-en-ville-outils`) devient la référence ; le dossier cloud n'est plus qu'une copie (option A choisie par Hugo).
 - Aucune décision encore : statut juridique, modèles de revenus, prix du sponsorisé.
 

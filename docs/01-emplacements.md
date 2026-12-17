@@ -3,6 +3,7 @@
 | Quoi | Où | Remarque |
 |---|---|---|
 | **Référence** : code source, données, affiches, fiches, dernière APK | Dépôt GitHub **privé** `hugovarin99-source/affiches-en-ville-outils`, branche `main` | Cloner, travailler dans le clone, finir par `sh outils/pousser.sh "message"`. |
+| Clone du dépôt outils sur le PC | `C:\aev\outils` | Dossier de travail de la tâche du matin (fiche 03). |
 | Copie dans le projet Claude | Dossier partagé `/mnt/project-files/affiches-en-ville/` | **Copie seulement**, mise à jour par `pousser.sh`. Ne jamais pousser vers GitHub depuis là. |
 | Copie de travail de Hugo | PC Windows, dossier `Affiches en ville` sur le Bureau | Recopier chaque nouvelle version (règle 10). Scripts PowerShell lancés ici. |
 | Site publié (sortie du build web) | Dépôt GitHub **public** `hugovarin99-source/affiches-en-ville` | `main` = GitHub Pages (dépublié). `preparation` = version de travail validée. |

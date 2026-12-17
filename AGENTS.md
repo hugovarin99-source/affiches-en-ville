@@ -28,7 +28,7 @@
 | [docs/11-environnement-agent.md](docs/11-environnement-agent.md) | Outils, réseau, accès au PC, selon ton environnement |
 
 ## À faire en premier à chaque reprise
-0. Cloner la référence : `git clone --depth 1 https://github.com/hugovarin99-source/affiches-en-ville-outils /home/user/aev` et travailler **dans ce clone** (pas dans le dossier cloud).
+0. Cloner la référence : `git clone --depth 1 https://github.com/hugovarin99-source/affiches-en-ville-outils /home/user/aev` et travailler **dans ce clone** (pas dans le dossier cloud). Sur le PC de Hugo, le clone existe déjà : `git -C C:/aev/outils pull`.
 1. Vérifier que la mise à jour automatique du matin existe et est active (détails : fiche 03). Sinon la recréer.
 2. Lire `docs/08-etat-et-decisions.md` et `docs/09-a-faire.md`.
 3. Ne jamais redemander à Hugo ce qui est écrit dans ces fiches.
