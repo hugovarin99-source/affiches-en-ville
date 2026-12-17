@@ -13,4 +13,4 @@ Quatre canaux. Rien n'est publié sans l'accord de Hugo, sauf les données de la
 - Ne jamais publier `js/donnees.js` sans un build complet à jour.
 - Code : depuis le 17/12 (« je valide tout »), `outils/app-src` = branche `preparation` validée ; le matin peut publier `app/` tel quel. Tout **nouveau** code reste sur branche + PR vers `preparation` jusqu'à validation.
 - `main` du dépôt public : ne pas pousser (remet le site en ligne).
-- Après publication : recopier les fichiers modifiés sur le Bureau du PC (liste dans la check-list, étape 8).
+- Après publication : `sh outils/pousser.sh "message"` (GitHub d'abord), puis recopier les fichiers modifiés sur le Bureau du PC (liste dans la check-list, étape 8).

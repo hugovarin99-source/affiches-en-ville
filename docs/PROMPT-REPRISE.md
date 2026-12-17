@@ -14,7 +14,7 @@ Tu reprends le projet « Affiches en ville » (agenda de sorties de 35 villes fr
    - docs/09-a-faire.md (retire ce qui est fait, ajoute ce qui reste) ;
    - CHECKLIST-QUOTIDIENNE.md si la procédure du matin change ;
    - AGENTS.md si un fichier ou une règle est ajouté.
-5. Avant de finir, lance sh outils/sync_depot.sh <clone> pour pousser outils, données et docs, et vérifie qu'aucune clé n'a été envoyée.
+5. Travaille dans le clone. Avant de finir, lance sh outils/pousser.sh "message" depuis le clone (contrôle des clés, push sur GitHub, copie cloud si elle existe).
 6. Termine par un résumé court : ce qui a changé, ce qui attend ma validation, quelles docs ont été mises à jour.
 Réponds en français, de façon courte.
 ```

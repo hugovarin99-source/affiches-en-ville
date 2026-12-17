@@ -15,7 +15,7 @@
 
 ## Build
 ```
-cd /mnt/project-files/affiches-en-ville && python3 -I outils/build_app.py     # → app/
+cd /home/user/aev && python3 -I outils/build_app.py                          # dans le clone → app/
 python3 -I outils/seances_scare.py                                           # séances → app/seances/
 AEV_DIST=/tmp/aev-web python3 -I outils/installable/preparer_web.py          # version site
 ```

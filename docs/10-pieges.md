@@ -1,5 +1,6 @@
 # 10. Pièges déjà rencontrés
 
+- **Pousser vers GitHub depuis le dossier cloud** : interdit (copie possiblement en retard, images réencodées). Toujours depuis un clone, avec `pousser.sh`.
 - **Push sur `main`** du dépôt public = site remis en ligne. Toujours `preparation` ou une branche.
 - **Republier le site** : garder `CNAME`, `.nojekyll`, `README.md`, `AGENTS.md`, `docs/` du clone, sinon ils disparaissent.
 - **`build_app.py` vide `app/affiches`** pendant qu'il tourne ; `paquet_maj.py` refuse moins de 500 affiches. Reconstruire l'APK seule : `SANS_PAQUET=1`.
