@@ -59,7 +59,9 @@ function lgLicences(){return `<h1>Sources et licences</h1>
 <ul><li><b>Séances de cinéma :</b> jeu de données « Programmation des cinémas » (SCARE, datacinesindes.fr, publié sur data.gouv.fr), Licence Ouverte 2.0.</li>
 <li><b>Adresses et coordonnées :</b> Base Adresse Nationale (adresse.data.gouv.fr), Licence Ouverte 2.0 ; acceslibre (acceslibre.beta.gouv.fr), Licence Ouverte 2.0 ; sites officiels des lieux.</li>
 <li><b>Événements :</b> offices de tourisme, villes, salles, billetteries et agendas cités sur chaque fiche.</li>
-<li><b>Affiches :</b> visuels publiés par les organisateurs sur leurs pages officielles ; propriété de leurs auteurs.</li>
+<li><b>Événements OpenAgenda :</b> jeu de données « Événements publics OpenAgenda » (OpenAgenda, publié sur public.opendatasoft.com), Licence Ouverte ; agenda d'origine et crédit du visuel indiqués sur chaque fiche.</li>
+<li><b>Événements à Paris :</b> « Que faire à Paris ? » (Ville de Paris, opendata.paris.fr), licence ODbL ; les données dérivées de cette base restent sous ODbL.</li>
+<li><b>Affiches :</b> visuels publiés par les organisateurs sur leurs pages officielles ou fournis avec l'événement dans les jeux de données ci-dessus ; propriété de leurs auteurs, crédit indiqué sur la fiche quand il est fourni.</li>
 <li><b>Polices :</b> Anton et Archivo, SIL Open Font License 1.1, intégrées à l'app.</li></ul>
 <p>Licence Ouverte 2.0 : réutilisation libre avec mention de la source et de la date de mise à jour. Données mises à jour le ${esc(MAJ)}.</p>
 <p>Ayant droit d'un contenu ? Demandez son retrait ou sa correction : rubrique « Signaler un contenu ».</p>`}
