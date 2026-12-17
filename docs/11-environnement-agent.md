@@ -1,0 +1,14 @@
+# 11. Environnement de l'agent
+
+## Claude dans le projet « logiciel affiche en ville sur le bureau »
+- Dossier maître monté en `/mnt/project-files/affiches-en-ville/` ; mémoire `/channel_private/`.
+- PC de Hugo : accès au dossier du Bureau (lister, copier vers le conteneur, écrire) ; Remote Control pour lancer PowerShell ; navigateur intégré de l'app sur le PC (Hugo y est connecté à OVH, Supabase, GitHub).
+- Réseau du conteneur limité à une liste d'hôtes. Autorisés en plus des dépôts de paquets : `datacinesindes.fr`, `public.opendatasoft.com`, `img/cdn/api.openagenda.com`, `opendata.paris.fr`, `cdn.paris.fr`, `api.datatourisme.fr`. WebFetch marche pour les autres pages (~100 appels/heure). Géocodeurs, allocine, overpass bloqués : passer par le navigateur du PC.
+- `gh api` (REST) seulement ; l'API Pages est refusée (passer par le navigateur).
+- Outils Android dans un conteneur neuf : `apt-get install aapt zipalign apksigner dalvik-exchange android-sdk-platform-23 openjdk-17-jdk-headless`.
+
+## Autre agent ou autre compte
+- Cloner le dépôt privé `affiches-en-ville-outils` (accès à demander à Hugo) : code, données et fiches. Les affiches (images) viennent du Bureau du PC ou d'une archive fournie par Hugo.
+- Accès GitHub aux deux dépôts à demander à Hugo. Pas d'accès à l'artifact ni aux Claude Docs (compte de Hugo) : la publication passe alors par la MAJ APK et, plus tard, le site.
+- Secrets : demander à Hugo de les mettre en variables d'environnement (noms : fiche 07).
+- Lire `AGENTS.md`, puis suivre `CHECKLIST-QUOTIDIENNE.md`.
