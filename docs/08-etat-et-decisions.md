@@ -27,6 +27,7 @@
 - 16/12 : avis ouverts à tout compte, positifs et négatifs publiés (sauf illicite) ; badge « Vérifié » validé.
 - 17/12 10 h : « je valide tout » → PR fusionnées dans `preparation`, code publié dans l'artifact et la MAJ APK.
 - 17/12 : utiliser au maximum des API, en toute légalité, priorités laissées à l'agent.
+- 17/12 12 h : fiches de reprise (AGENTS.md + docs/) ; dépôt privé `affiches-en-ville-outils` pour le code et les données ; règle « documentation à jour dans le même commit » inscrite dans AGENTS.md.
 - Aucune décision encore : statut juridique, modèles de revenus, prix du sponsorisé.
 
 ## Documents d'étude (Claude Docs, compte de Hugo)

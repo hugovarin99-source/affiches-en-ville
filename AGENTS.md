@@ -51,7 +51,18 @@
 - Plusieurs sessions modifient les mêmes fichiers : faire des remplacements ciblés, relire le fichier juste avant de l'écrire.
 - Économie de jetons sans perte de qualité : lire seulement les sections utiles (grep, sed -n), pas de gros fichier entier, pas de tests répétés sans raison.
 
-## Tenir ces fiches à jour
-- Quand un état, une décision ou une procédure change : modifier la fiche concernée (une fiche par sujet, chacune courte), et la date en tête si besoin.
-- La procédure du matin reste dans `CHECKLIST-QUOTIDIENNE.md` (une seule référence) : ne pas la recopier ici.
-- `PASSATION-CLAUDE.md` est l'ancienne fiche unique (historique détaillé) ; ces fiches la remplacent pour la reprise.
+## Règle : documentation à jour à chaque modification (demande de Hugo, 17/12/2026)
+Obligatoire, même sans consigne, **dans le même commit que la modification** :
+1. la fiche `docs/` concernée (architecture, sources, publication, serveur, pièges…) ;
+2. `docs/08-etat-et-decisions.md` : date, ce qui a changé, versions, décisions de Hugo ;
+3. `docs/09-a-faire.md` : retirer ce qui est fait, ajouter ce qui reste ;
+4. `CHECKLIST-QUOTIDIENNE.md` si la procédure du matin change (référence unique : ne pas la recopier ailleurs) ;
+5. `AGENTS.md` si un fichier, un dossier ou une règle est ajouté.
+
+Puis synchroniser : `sh outils/sync_depot.sh <clone de affiches-en-ville-outils> "message"` (refuse l'envoi si une clé est détectée), et recopier les fichiers modifiés sur le Bureau du PC si l'accès existe.
+Terminer par un résumé court : ce qui a changé, ce qui attend la validation de Hugo, quelles fiches ont été mises à jour.
+
+Fiches courtes, une par sujet. `PASSATION-CLAUDE.md` est l'ancienne fiche unique (historique détaillé) : ne plus l'enrichir.
+
+## Prompt de reprise
+Texte à coller au début d'une nouvelle session (tout agent, tout compte) : [docs/PROMPT-REPRISE.md](docs/PROMPT-REPRISE.md).
