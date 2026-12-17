@@ -15,11 +15,11 @@ const vySave=()=>{try{localStorage.setItem("aev-voy",JSON.stringify(VY))}catch(e
 const vyTotal=v=>v.legs.reduce((s,l)=>s+l.n,0);
 // Dernière date d'événement relevée par ville (au-delà, le programme des salles n'est souvent pas encore publié).
 const VYLAST={};EV.forEach(e=>{const k=iso(e.end&&e.cat!=="expo"?e.end:e.start);if(!VYLAST[e.city]||k>VYLAST[e.city])VYLAST[e.city]=k});
-const VYDAY=["expo","fete","bourse","conference","caritatif"],VYNIGHT=["concert","spectacle"];
+const VYDAY=["expo","fete","bourse","conference","caritatif","athlete"],VYNIGHT=["concert","spectacle","sport"];
 // Rythme : vacances = tranquille, voyage = soutenu. Un jour d'arrivée dans une nouvelle ville compte une visite de moins.
 const VYPACE={vacances:{lieux:1,jour:1,soir:1},voyage:{lieux:2,jour:2,soir:1}};
 function vyDays(v){const out=[];let d=pd(v.d),prev=null;
- v.legs.forEach((l,li)=>{for(let i=0;i<l.n;i++){out.push({d:new Date(d),c:l.c,li,first:i===0,move:i===0&&prev&&prev!==l.c?prev:null});d.setDate(d.getDate()+1)}prev=l.c});return out}
+ v.legs.forEach((l,li)=>{for(let i=0;i<l.n;i++){out.push({d:new Date(d),c:l.c,li,first:i===0,move:i===0&&prev&&prev!==l.c?prev:null,nights:i===0?(li<v.legs.length-1?l.n:l.n-1):0});d.setDate(d.getDate()+1)}prev=l.c});return out}
 function vyPlan(v){const P=VYPACE[v.kind],used=new Set(),rUsed=new Set(),bUsed=new Set();
  return vyDays(v).map(D=>{const c=D.c,d=D.d,k=iso(d),less=D.move?1:0;
   const ok=e=>e.city===c&&!e.fl.includes("a")&&!used.has(e.id)&&overlap(e,d,d);
@@ -44,6 +44,11 @@ function vyBalRow(b){return `<li><a class="vy-it" href="${esc(b.source)}" target
 function vyRestoRow(r){return `<li><a class="vy-it" href="${esc(r.site||r.srcu||"#")}" target="_blank" rel="noopener"><i aria-hidden="true">🍽️</i><span><b>${esc(r.name)}</b><small>${esc(r.cuisine||"")}${r.src?" · "+VYL("recommandé par ","recommended by ")+esc(r.src):""}${r.tel?" · "+esc(r.tel):""}</small></span></a></li>`}
 function vyMoveLink(a,b){const u=`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(a+", France")}&destination=${encodeURIComponent(b+", France")}&travelmode=transit`;
  return `<p class="vy-move">🚆 ${VYL("Trajet","Travel")} ${esc(a)} → ${esc(b)} · <a href="${u}" target="_blank" rel="noopener">${VYL("Voir les trajets","See routes")}</a> · <a href="https://www.sncf-connect.com" target="_blank" rel="noopener">SNCF Connect</a></p>`}
+// Hébergements (idée n° 24) : simples liens de recherche par ville et dates, SANS affiliation ni commission.
+// Aucune annonce, photo ou prix n'est repris (CGU des sites). Passer à des liens affiliés demande un SIRET, la mention « lien partenaire » et la mise à jour des CGU.
+function vyStayLink(c,d,nights){if(!nights)return "";const a=iso(d),e=new Date(d);e.setDate(e.getDate()+nights);const b=iso(e),q=encodeURIComponent(c+", France");
+ const L=[["Booking.com",`https://www.booking.com/searchresults.fr.html?ss=${q}&checkin=${a}&checkout=${b}`],["Airbnb",`https://www.airbnb.fr/s/${encodeURIComponent(c+"--France")}/homes?checkin=${a}&checkout=${b}`],["Gîtes de France",`https://www.gites-de-france.com/fr`]];
+ return `<p class="vy-move vy-stay">🛏️ ${VYL("Où dormir à ","Where to stay in ")+esc(c)} (${nights} ${VYL(nights>1?"nuits":"nuit",nights>1?"nights":"night")}) · ${VYL("Voir les hébergements :","See places to stay:")} ${L.map(x=>`<a href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a>`).join(" · ")}<small class="note"> ${VYL("Liens simples, sans commission pour l'app.","Plain links, no commission for the app.")}</small></p>`}
 function vyDayHtml(x,n){const d=x.d,m=typeof meteoOf==="function"?safe(()=>meteoOf(x.c,d)):"";
  const sec=(t,L)=>L.length?`<h4>${t}</h4><ul class="vy-l">${L.join("")}</ul>`:"";
  const day=sec(VYL("Dans la journée","During the day"),[...x.lieux.map(vyPlRow),...(x.bal?[vyBalRow(x.bal)]:[]),...x.jour.map(e=>vyEvRow(e,d))]);
@@ -51,7 +56,7 @@ function vyDayHtml(x,n){const d=x.d,m=typeof meteoOf==="function"?safe(()=>meteo
  const none=!x.jour.length&&!x.soir.length?`<p class="note">${x.late?VYL(`Le programme de ${esc(x.c)} n'est pas encore relevé pour cette date (dernier événement connu : ${VYLAST[x.c]?esc(VYLAST[x.c].split("-").reverse().join("/")):"aucun"}).`,`Events in ${esc(x.c)} are not listed yet for this date.`):VYL(`Aucun événement relevé ce jour-là à ${esc(x.c)}.`,`No event listed that day in ${esc(x.c)}.`)}</p>`:"";
  const ids=[...x.lieux.map(y=>y.l.id),...(x.bal?[pcBid(x.bal)]:[]),...x.jour.map(e=>e.id)];
  return `<article class="vy-day" id="vy-${n}"><header><span class="vy-n">${VYL("Jour","Day")} ${n}</span><h3>${esc(fmt(d,{weekday:"long",day:"numeric",month:"long",year:"numeric"}))} · ${esc(x.c)}</h3>${m||""}</header>`+
- (x.move?vyMoveLink(x.move,x.c):x.first&&n===1?`<p class="vy-move">📍 ${VYL("Arrivée à ","Arrival in ")+esc(x.c)}</p>`:"")+day+eve+none+
+ (x.move?vyMoveLink(x.move,x.c):x.first&&n===1?`<p class="vy-move">📍 ${VYL("Arrivée à ","Arrival in ")+esc(x.c)}</p>`:"")+(x.first?vyStayLink(x.c,d,x.nights):"")+day+eve+none+
  (ids.length?`<div class="row"><button class="btn alt" data-vyday="${n-1}">☀️ ${VYL("Détailler ce jour dans Ma journée","Open this day in My day")}</button></div>`:"")+`</article>`}
 function vyText(v,P){const L=[VYL(v.kind==="vacances"?"Mes vacances":"Mon voyage",v.kind==="vacances"?"My holiday":"My trip")+" – "+v.legs.map(l=>l.c+" ("+l.n+" "+VYL(l.n>1?"jours":"jour",l.n>1?"days":"day")+")").join(", ")];
  P.forEach((x,i)=>{L.push("");L.push(VYL("Jour ","Day ")+(i+1)+" – "+fmt(x.d,{weekday:"long",day:"numeric",month:"long",year:"numeric"})+" – "+x.c);if(x.move)L.push("  "+VYL("Trajet ","Travel ")+x.move+" → "+x.c);
