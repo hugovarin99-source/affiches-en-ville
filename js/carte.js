@@ -24,7 +24,7 @@ function mpRange(){if(MP.w==="all")return[today,day(3650)];const s=st.when;st.wh
 // Tous les points de la ville pour les rubriques choisies : {k, lat, lon, nom, html, sp}
 function mpPoints(c){const on=k=>MP.L.includes(k),P=[],SPN=sponsoOf(c).map(s=>s.nom.toLowerCase());
  const gl=(lat,lon)=>okG(lat,lon)?[+lat,+lon]:null;
- const btnMaps=(q,lat,lon)=>`<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(lat+","+lon)}" target="_blank" rel="noopener">${LL("Y aller","Directions")} ↗</a>`;
+ const btnMaps=(q,lat,lon)=>`<a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(lat+","+lon)}" target="_blank" rel="noopener">${LL("Y aller","Directions")} ↗</a>`;
  const sp=nom=>SPN.includes(String(nom).toLowerCase());
  const tag=`<span class="mp-sp">${LL("Sponsorisé","Sponsored")}</span>`;
  if(on("ev")){const [lo,hi]=mpRange(),byV={};
