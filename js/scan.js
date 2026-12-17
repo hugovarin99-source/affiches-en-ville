@@ -36,7 +36,7 @@ async function scRead(){const sample=await capGet("sample");if(!sample){SC.msg=L
  const p=`Tu lis la photo d'une affiche d'événement prise dans la rue en France. Aujourd'hui : ${scToday()}.
 Règle absolue : recopie uniquement ce qui est écrit sur l'affiche. N'invente rien. Un champ absent de l'affiche reste "".
 Réponds uniquement par un objet JSON :
-{"est_affiche":true|false,"titre":"","date_debut":"AAAA-MM-JJ","date_fin":"AAAA-MM-JJ ou vide","annee_ecrite":true|false,"heure":"HH:MM ou vide","lieu":"","adresse":"","commune":"","organisateur":"","prix":"tel qu'écrit","categorie":"concert|spectacle|conference|caritatif|bourse|expo|fete|sport","lien":"adresse web écrite sur l'affiche ou vide","texte":"les principales lignes de l'affiche, 300 caractères au plus"}
+{"est_affiche":true|false,"titre":"","date_debut":"AAAA-MM-JJ","date_fin":"AAAA-MM-JJ ou vide","annee_ecrite":true|false,"heure":"HH:MM ou vide","lieu":"","adresse":"","commune":"","organisateur":"","prix":"tel qu'écrit","categorie":"concert|spectacle|conference|caritatif|bourse|expo|fete|sport|athlete","lien":"adresse web écrite sur l'affiche ou vide","texte":"les principales lignes de l'affiche, 300 caractères au plus"}
 Si l'année n'est pas écrite, mets la prochaine date à venir à partir d'aujourd'hui et annee_ecrite=false. Si ce n'est pas une affiche d'événement, est_affiche=false.`;
  const r=await sample.json(p,{images:[SC.blob],modelTier:"default"});
  if(!r||r.est_affiche===false){SC.msg=LL("Claude n'a pas reconnu d'affiche d'événement sur cette photo.","Claude did not recognise an event poster in this photo.");SC.step="photo";return}

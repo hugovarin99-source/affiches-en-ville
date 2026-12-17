@@ -15,7 +15,7 @@ const vySave=()=>{try{localStorage.setItem("aev-voy",JSON.stringify(VY))}catch(e
 const vyTotal=v=>v.legs.reduce((s,l)=>s+l.n,0);
 // Dernière date d'événement relevée par ville (au-delà, le programme des salles n'est souvent pas encore publié).
 const VYLAST={};EV.forEach(e=>{const k=iso(e.end&&e.cat!=="expo"?e.end:e.start);if(!VYLAST[e.city]||k>VYLAST[e.city])VYLAST[e.city]=k});
-const VYDAY=["expo","fete","bourse","conference","caritatif"],VYNIGHT=["concert","spectacle","sport"];
+const VYDAY=["expo","fete","bourse","conference","caritatif","athlete"],VYNIGHT=["concert","spectacle","sport"];
 // Rythme : vacances = tranquille, voyage = soutenu. Un jour d'arrivée dans une nouvelle ville compte une visite de moins.
 const VYPACE={vacances:{lieux:1,jour:1,soir:1},voyage:{lieux:2,jour:2,soir:1}};
 function vyDays(v){const out=[];let d=pd(v.d),prev=null;
