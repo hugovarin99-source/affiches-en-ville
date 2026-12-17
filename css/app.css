@@ -418,3 +418,5 @@ p.cl{display:block;padding:8px 12px;font-size:14px}
 .szhead h1{color:var(--ink)}.szhead{border-left:6px solid var(--sz);padding-left:12px}
 .szchips{margin:6px 0 10px}.szchips .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .szchips .chip small{opacity:.7;margin-left:4px}
+/* Avis (idée 23, désactivés tant que AVIS_ON=false) */
+.av{margin-top:16px;border-top:1px solid #ddd;padding-top:8px}.av-l{list-style:none;padding:0}.av-l li{margin:10px 0}.av-l b{color:#c2410c;letter-spacing:1px}.av-l p{margin:4px 0}.av-f{display:grid;gap:8px;margin:10px 0}.av-regles{margin-top:10px;font-size:.92em}
