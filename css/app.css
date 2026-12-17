@@ -420,3 +420,22 @@ p.cl{display:block;padding:8px 12px;font-size:14px}
 .szchips .chip small{opacity:.7;margin-left:4px}
 /* Avis (idée 23, désactivés tant que AVIS_ON=false) */
 .av{margin-top:16px;border-top:1px solid #ddd;padding-top:8px}.av-l{list-style:none;padding:0}.av-l li{margin:10px 0}.av-l b{color:#c2410c;letter-spacing:1px}.av-l p{margin:4px 0}.av-f{display:grid;gap:8px;margin:10px 0}.av-regles{margin-top:10px;font-size:.92em}
+/* Parkings et itinéraires vélo (js/velo.js, 16/12/2026) */
+.vl-bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.vl{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:10px 12px;margin:0 0 8px}
+.vl-h{display:flex;justify-content:space-between;align-items:center;font-size:17px;margin-bottom:6px}
+.vl .lk,.pk-box .lk{color:#1f6fd1;font-weight:700;background:none;border:0;padding:4px 2px;cursor:pointer;min-height:32px}
+.vl .lk[aria-pressed=true]{text-decoration:underline}
+.vl-ft{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:8px 0}.vl-ft dt{color:var(--mute)}.vl-ft dd{margin:0;font-weight:600}
+.vl .chips{margin:0 0 4px}.vl .chip{padding:5px 12px;min-height:36px;font-size:14px}
+.vl-res{background:var(--bg);border-radius:10px;padding:6px 10px;margin:6px 0}.vl-res p{margin:4px 0}
+.vl-name input{flex:1;min-width:160px;min-height:40px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;font:inherit;background:var(--bg);color:var(--ink)}
+.vl h3{font-size:15px;margin:12px 0 4px}
+.vl-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.vl-list li{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:var(--bg);border-radius:10px;padding:6px 10px}
+.vl-list small{display:block;color:var(--mute)}.vl-list .row{gap:6px;margin:0}
+.vl-msg{background:light-dark(#fff8dc,#2e2812);border-radius:8px;padding:6px 10px}.vl-src{font-size:12px;margin:8px 0 0}
+.pk-box{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}.pk-box h3{font-size:15px;margin:8px 0 4px}
+.pk-l{list-style:none;margin:0;padding:0;display:grid;gap:6px}.pk-l li{background:var(--card);border-radius:10px;padding:6px 10px;font-size:14px}
+.pk-l small{display:block;color:var(--mute)}.pk-l .mp-t{display:block}.pk-l p{margin:4px 0 0}.pk-l a{color:#1f6fd1;font-weight:700;margin-right:8px}
+.pk-box .note a,#pk-note a{color:inherit}
