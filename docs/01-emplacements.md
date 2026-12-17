@@ -2,8 +2,9 @@
 
 | Quoi | Où | Remarque |
 |---|---|---|
-| **Dossier maître** (code source, données, outils, procédures) | Dossier partagé du projet Claude : `/mnt/project-files/affiches-en-ville/` | Référence. Le code source et les TSV ne sont **dans aucun dépôt Git** (voir fiche 09). |
+| **Dossier maître** (code source, données, outils, procédures) | Dossier partagé du projet Claude : `/mnt/project-files/affiches-en-ville/` | Référence. Copie versionnée dans le dépôt privé `affiches-en-ville-outils`. |
 | Copie de travail de Hugo | PC Windows, dossier `Affiches en ville` sur le Bureau | Recopier chaque nouvelle version (règle 10). Scripts PowerShell lancés ici. |
+| Code source, outils, données, fiches (sans images ni secrets) | Dépôt GitHub **privé** `hugovarin99-source/affiches-en-ville-outils` (créé le 17/12/2026) | Synchroniser avec `sh outils/sync_depot.sh <clone> "message"` après chaque modification de `outils/` ou `donnees/`. |
 | Site publié (sortie du build web) | Dépôt GitHub **public** `hugovarin99-source/affiches-en-ville` | `main` = GitHub Pages (dépublié). `preparation` = version de travail validée. |
 | Mises à jour de l'APK | Dépôt GitHub **privé** `hugovarin99-source/affiches-en-ville-maj` | `manifeste.json` + `o/<empreinte>` ; écrit par `outils/installable/maj/publier_maj.sh`. |
 | App de test | Artifact Claude privé, slug `4a9999c9-b6b6-41db-b569-7082ee3b7a25` | Ouvrable seulement depuis le compte de Hugo. |
@@ -31,4 +32,4 @@ rapports/       bilan quotidien AAAA-MM-JJ.md
 ```
 
 ## Si le dossier maître manque (nouveau projet, nouveau compte)
-Le recréer depuis la copie du Bureau : `outils/`, `donnees/`, `rapports/`, `affiches/` (plus de 2 000 fichiers : passer par des zips), puis vérifier que le build redonne le `js/donnees.js` de l'app en ligne. Procédure complète : `PASSATION-CLAUDE.md` §4 « Refaire le dossier maître ».
+Cloner `affiches-en-ville-outils` (code, données, fiches), puis récupérer depuis la copie du Bureau ce qui n'y est pas : `rapports/`, `affiches/` (plus de 2 000 fichiers : passer par des zips), puis vérifier que le build redonne le `js/donnees.js` de l'app en ligne. Procédure complète : `PASSATION-CLAUDE.md` §4 « Refaire le dossier maître ».

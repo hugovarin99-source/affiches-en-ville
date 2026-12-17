@@ -8,7 +8,7 @@
 - Outils Android dans un conteneur neuf : `apt-get install aapt zipalign apksigner dalvik-exchange android-sdk-platform-23 openjdk-17-jdk-headless`.
 
 ## Autre agent ou autre compte
-- Il faut d'abord une copie du dossier maître (depuis le Bureau du PC ou une archive fournie par Hugo) ; les dépôts GitHub ne contiennent que la sortie du build.
+- Cloner le dépôt privé `affiches-en-ville-outils` (accès à demander à Hugo) : code, données et fiches. Les affiches (images) viennent du Bureau du PC ou d'une archive fournie par Hugo.
 - Accès GitHub aux deux dépôts à demander à Hugo. Pas d'accès à l'artifact ni aux Claude Docs (compte de Hugo) : la publication passe alors par la MAJ APK et, plus tard, le site.
 - Secrets : demander à Hugo de les mettre en variables d'environnement (noms : fiche 07).
 - Lire `AGENTS.md`, puis suivre `CHECKLIST-QUOTIDIENNE.md`.

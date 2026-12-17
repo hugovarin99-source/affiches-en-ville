@@ -10,6 +10,7 @@
 - Données en TSV + code HTML/JS découpé → un script de build produit l'app.
 - Diffusée aujourd'hui par : un artifact Claude privé, une APK Android qui se met à jour seule (dépôt privé `affiches-en-ville-maj`). Le site affichesenville.fr est **retiré** jusqu'à la fin de la liste légale.
 - Une mise à jour automatique tourne chaque matin à 6 h 41 (heure de Paris).
+- Code source, outils et données : dépôt privé `affiches-en-ville-outils` (copie du dossier maître, sans images ni secrets).
 
 ## Ordre de lecture
 | Fiche | Quand la lire |
@@ -46,6 +47,7 @@
 ## Règles de travail
 - Dépôt `affiches-en-ville` : travailler sur une branche dérivée de `preparation`, PR vers `preparation`. **Jamais sur `main`** : un push sur `main` relance GitHub Pages et remet le site en ligne.
 - Ne jamais modifier `app/` à la main : il est produit par le build.
+- Après une modification de `outils/` ou `donnees/` : `sh outils/sync_depot.sh <clone de affiches-en-ville-outils> "message"`.
 - Plusieurs sessions modifient les mêmes fichiers : faire des remplacements ciblés, relire le fichier juste avant de l'écrire.
 - Économie de jetons sans perte de qualité : lire seulement les sections utiles (grep, sed -n), pas de gros fichier entier, pas de tests répétés sans raison.
 

@@ -16,5 +16,5 @@
 - Une idée de la liste « idées pas encore réalisées » par jour, sur branche, jamais publiée sans accord.
 - Prochaine APK : versionCode ≥ 7.
 
-## Proposé, non décidé
-- Mettre `outils/`, `donnees/` et ces fiches dans un dépôt Git **privé** : aujourd'hui le code source n'existe que dans le dossier du projet Claude et sur le PC, ce qui empêche un agent d'un autre compte de reprendre sans copie manuelle.
+## Fait le 17/12/2026
+- Dépôt privé `affiches-en-ville-outils` (code, données, fiches ; sans images ni secrets). Les affiches restent dans le dossier maître et sur le PC.
